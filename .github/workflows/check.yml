@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Tests (sign-in, roles, bookings, codes, uploads)
-        run: node --test
+        run: node --test "test/*.test.mjs"
       - name: The snapshot and the seed match seed/works.json
         run: node scripts/build-seed.mjs --check
       - name: The preview pages build
@@ -27,4 +27,4 @@ jobs:
       - name: The deployable configuration is valid
         run: $WRANGLER deploy --dry-run
       - name: Smoke test in workerd with D1 and R2
-        run: node test/smoke.mjs "$WRANGLER"
+        run: node smoke/run.mjs "$WRANGLER"

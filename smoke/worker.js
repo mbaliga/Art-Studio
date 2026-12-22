@@ -1,4 +1,4 @@
-// The real Worker in the real runtime, for test/smoke.mjs only: the one difference is that
+// The real Worker in the real runtime, for smoke/run.mjs only: the one difference is that
 // Access's certificate address answers with a throwaway key.
 import worker from '../worker/index.js';
 

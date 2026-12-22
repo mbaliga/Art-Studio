@@ -1,15 +1,16 @@
 // Runs the site in Cloudflare's own runtime (workerd, with its D1 and R2) and checks what the
 // stand-ins in shim.mjs cannot: routing, headers on static files, transactions, uploads.
-//   node test/smoke.mjs "npx wrangler@VERSION"
+//   node smoke/run.mjs "npx wrangler@VERSION"
 import { spawn, execSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { root, signer, TEAM, AUD } from './shim.mjs';
+import { root, signer, TEAM, AUD } from '../test/shim.mjs';
 
-const wrangler = process.argv[2] || 'npx wrangler', port = 8788, SITE = `http://localhost:${port}`;
-const state = mkdtempSync(join(tmpdir(), 'smoke-')), config = `-c ${join(root, 'test/wrangler.smoke.jsonc')} --persist-to ${state}`;
+const wrangler = process.argv[2], port = 8788, SITE = `http://localhost:${port}`;
+if (!wrangler) { console.error('Say how to start wrangler, for example: node smoke/run.mjs "npx wrangler@4"'); process.exit(1); }
+const state = mkdtempSync(join(tmpdir(), 'smoke-')), config = `-c ${join(root, 'smoke/wrangler.jsonc')} --persist-to ${state}`;
 const sh = (c) => execSync(c, { cwd: root, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CI: '1' } });
 sh(`${wrangler} d1 migrations apply DB --local ${config}`);
 sh(`${wrangler} d1 execute DB --local --file ${join(root, 'seed/seed.sql')} ${config}`);
