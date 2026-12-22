@@ -44,3 +44,7 @@ node --test "test/*.test.mjs"               # the tests
 Each of these needs an account with someone else, so nothing in the site pretends to do it: sending e-mail, SMS or WhatsApp by itself, Instagram, taking payments, and true augmented reality. “See it on your wall” is a scale check over the camera picture.
 
 The fonts are Bodoni Moda and Archivo, both under the SIL Open Font License; the licences are next to them in `public/fonts/`.
+
+## Licence
+
+Licensed under the [Apache License 2.0](LICENSE) (SPDX: `Apache-2.0`). Copyright 2026 Madhav Baliga.
