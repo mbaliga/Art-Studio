@@ -104,10 +104,10 @@ body:not(.loading) .boot { opacity: 0; visibility: hidden; }
 .cards[data-view="corridor"] { background: var(--hall-deep); }
 .cor-shell { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 0; }
 .cor-seg { position: absolute; background: linear-gradient(var(--hall-line), var(--hall-line)) 0 0 / 1.5px 100% no-repeat, linear-gradient(transparent 0 24.8%, var(--hall-line) 24.8% 25%, transparent 25% 49.8%, var(--hall-line) 49.8% 50%, transparent 50% 74.8%, var(--hall-line) 74.8% 75%, transparent 75% 99.6%, var(--hall-line) 99.6%), var(--hall); }
-.cor-seg i { position: absolute; inset: 0; background: var(--hall-deep); opacity: .5; }
+.cor-seg i { position: absolute; inset: 0; background: var(--hall-deep); opacity: .5; will-change: opacity; }
 .cor-tile { position: absolute; background: linear-gradient(var(--hall-line), var(--hall-line)) 0 0 / 100% 1.5px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--hall) 62%, var(--hall-deep)), color-mix(in srgb, var(--hall) 86%, var(--hall-deep)) 50%, color-mix(in srgb, var(--hall) 62%, var(--hall-deep))); }
 .cor-tile.up { background: color-mix(in srgb, var(--hall) 62%, var(--hall-deep)); }
-.cor-tile i { position: absolute; inset: 0; background: var(--hall-deep); opacity: .5; }
+.cor-tile i { position: absolute; inset: 0; background: var(--hall-deep); opacity: .5; will-change: opacity; }
 .cor-lamp { position: absolute; pointer-events: none; background: radial-gradient(50% 50% at 50% 47%, rgba(255, 233, 190, .40), rgba(255, 228, 180, .13) 48%, transparent 76%); }
 :root[data-theme="light"] .cor-lamp { background: radial-gradient(50% 50% at 50% 47%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .4) 50%, transparent 78%); }
 .cor-sign { position: absolute; display: grid; justify-items: center; text-align: center; font-family: var(--display); line-height: 1.12; pointer-events: none; }

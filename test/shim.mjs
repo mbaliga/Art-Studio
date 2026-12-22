@@ -55,7 +55,12 @@ export function file(pathname) {
   else if (!existsSync(p) && existsSync(`${p}.html`)) p += '.html';
   return existsSync(p) ? new Response(readFileSync(p), { headers: { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' } }) : null;
 }
-export const assets = { fetch: async (request) => file(new URL(request.url).pathname) ?? new Response('Not found', { status: 404 }) };
+// like the real thing, files come with the headers from public/_headers already on them
+export const assets = { fetch: async (request) => {
+  const res = file(new URL(request.url).pathname) ?? new Response('Not found', { status: 404 });
+  res.headers.set('content-security-policy', "default-src 'none'; script-src 'self' /* from _headers */");
+  return res;
+} };
 
 export const TEAM = 'https://test-team.cloudflareaccess.com';
 export const AUD = 'a1'.repeat(32);

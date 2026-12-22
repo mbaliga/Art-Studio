@@ -27,7 +27,7 @@ If a photo shows the wall or table around the painting, give its four corners in
 
 Daylight, no flash, straight on. A long side of 2000 pixels is plenty; the studio makes larger ones smaller.
 
-Sizes in centimetres matter. The gallery hangs pieces at their true size next to each other, and “See it on your wall” is only offered once both are filled in. Until then a piece hangs at an average size, with its proportions right.
+Sizes in centimetres matter. In the gallery a larger piece hangs larger, and “See it on your wall” is only offered once both are filled in. Until then a piece hangs at an average size, with its proportions right.
 
 ## Colours and type
 

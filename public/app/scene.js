@@ -32,17 +32,19 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
   track.append(shell, lamp, sign);
   stage.append(cards, wall);
 
-  let mode = null, pos = 0, target = 0, focus = 0, frame = 0, still = false;
+  let mode = null, pos = 0, target = 0, focus = 0, frame = 0, last = 0, still = false;
   let W = 0, H = 0, small = false, G = {};
 
   // ---- the canvases ----
   const picture = (w, cls) => el('img', { class: cls, alt: '', draggable: false, decoding: 'async' });
   const items = works.map((w, i) => {
     const ar = w.px / w.py;
-    const real = w.w && w.h;
-    const tall = real ? w.h : Math.min(Math.sqrt(STOCK.area / ar), STOCK.tall);
+    // a larger piece hangs larger, but gently, so that a very small one can still be seen.
+    // Its shape always comes from the photo.
+    const real = w.w && w.h, grow = real ? clamp((w.w * w.h) / STOCK.area, 0.02, 40) ** 0.28 : 1;
+    const tall = Math.min(Math.sqrt(STOCK.area / ar), STOCK.tall) * grow;
     const label = `${titleOf(w)}. ${w.alt ? `${w.alt}. ` : ''}${i + 1} of ${N}`;
-    const it = { i, w, cmH: tall, cmW: real ? w.w : tall * ar, front: picture(w), mirror: picture(w, 'mirror'), shade: el('i', { class: 'shade' }), side: el('i', { class: 'side' }), top: el('i', { class: 'top' }), back: el('i', { class: 'back' }) };
+    const it = { i, w, cmH: tall, cmW: tall * ar, front: picture(w), mirror: picture(w, 'mirror'), shade: el('i', { class: 'shade' }), side: el('i', { class: 'side' }), top: el('i', { class: 'top' }), back: el('i', { class: 'back' }) };
     it.node = el('div', { class: 'slab', role: 'button', tabIndex: -1, 'aria-label': label }, it.mirror, it.back, el('div', { class: 'front' }, it.front, it.shade), it.side, it.top);
     track.append(it.node);
     // the same piece, hung on the straight wall
@@ -108,7 +110,8 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     const room = H - top - bottom;
     stage.dataset.small = small;
     if (mode === 'wall') return layoutWall();
-    const fit = (height, width) => Math.min((room * height) / tallest, (W * width) / widest);
+    const upright = small ? 1 : clamp((H / W) * 1.15, 1, 1.6);  // a tall tablet can give a piece more of its width
+    const fit = (height, width) => Math.min((room * height) / tallest, (W * width * upright) / widest);
     const base = top + room;
     G = { base, mid: top + room / 2, top, room };
     cards.style.perspectiveOrigin = `50% ${Math.round(((top + room * 0.5) / H) * 100)}%`;
@@ -152,7 +155,7 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     const ax = HALL.near * Math.cos(a) - HALL.eye, az = HALL.near * Math.sin(a);
     const away = Math.hypot(ax, az), toArt = Math.atan2(-ax, az);
     const yaw = toArt - Math.atan((small ? 0.05 : 0.2) * W / P);
-    const k = Math.min((room * (small ? 0.66 : 0.92)) / tallest, (W * (small ? 0.66 : 0.34)) / widest / 0.72) * (away * Math.cos(toArt - yaw)) / P;
+    const k = Math.min((room * (small ? 0.66 : 0.85)) / tallest, (W * (small ? 0.66 : 0.34)) / widest / 0.72) * (away * Math.cos(toArt - yaw)) / P;
     items.forEach((it) => size(it, k));
     const mid = top + room * 0.5;
     const high = Math.max(tallest * k * 1.62, 620);
@@ -192,10 +195,19 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     const sa = Math.atan2(t * dir[1], HALL.eye + t * dir[0]);
     G.signScale = t * Math.cos(yaw - look) / P;
     const sw = 900;
-    sign.style.width = `${sw}px`; sign.style.left = `${-sw / 2}px`; sign.style.top = `${mid - W * 0.044 * G.signScale * 0.95}px`;
-    sign.style.fontSize = `${(W * 0.044 * G.signScale).toFixed(1)}px`;
+    sign.style.width = `${sw}px`; sign.style.left = `${-sw / 2}px`;
     sign.style.transform = `translate3d(${((HALL.far - 60) * Math.cos(sa)).toFixed(1)}px,0,${(-(HALL.far - 60) * Math.sin(sa)).toFixed(1)}px) rotateY(${(sa / RAD - 90).toFixed(2)}deg)`;
     sign.hidden = small;
+    fitSign();
+  }
+
+  // A long title is set smaller, and the words stay centred on the wall whatever their number.
+  function fitSign() {
+    if (mode !== 'corridor' || sign.hidden || !G.signScale) return;
+    const long = Math.min(1, Math.max(0.4, Math.sqrt(11 / Math.max(sign.children[0].textContent.length, 1))));
+    sign.style.fontSize = `${(W * 0.044 * G.signScale * long).toFixed(1)}px`;
+    for (const s of [sign.children[1], sign.children[2]]) s.style.fontSize = `${(0.32 / long).toFixed(3)}em`;
+    sign.style.top = `${Math.round(G.mid - sign.offsetHeight / 2)}px`;
   }
 
   // A straight wall in dim light, with a lamp over the piece you are at.
@@ -253,7 +265,7 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     rack(it, d) {
       const t = ease(clamp(1 - Math.abs(d), 0, 1)), s = clamp(d, -1, 1);
       const room = Math.max(widthAt(clamp(pos, 0, N - 1)) * 0.5 + 18 * G.k - G.pitch, 8);
-      put(it, (d * G.pitch + s * room) * (d > 0 ? 0.86 : 1), G.base - t * 4, t * 70 - Math.abs(d) * 0.6, mix(63 + wobble(it.i, 1) * 3, 13, t), mix(0.46 + Math.min(Math.abs(d) * 0.025, 0.2), 0, t),
+      put(it, (d * G.pitch + s * room) * (d > 0 ? 0.86 : 1), G.base - t * 4, t * 70 - Math.abs(d) * 0.6, mix(63 + wobble(it.i, 1) * 3, 13, t), mix(0.5, 0, t),
         fade(Math.abs(d * G.pitch), W * 0.62, W * 0.82), (1 - t) * wobble(it.i, 2) * 1.3);
     },
     arc(it, d) {
@@ -268,7 +280,7 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     flow(it, d) {
       const t = clamp(Math.abs(d), 0, 1), s = Math.sign(d), e = ease(t);
       const half = widthAt(clamp(pos, 0, N - 1)) / 2;
-      put(it, s * (t * (half + G.side) + Math.max(0, Math.abs(d) - 1) * G.apart), G.base, mix(90, -150, e) - Math.max(0, Math.abs(d) - 1) * 14, -s * 60 * e, e * 0.42 + Math.min(Math.abs(d) * 0.03, 0.2), fade(Math.abs(d), 6, 8));
+      put(it, s * (t * (half + G.side) + Math.max(0, Math.abs(d) - 1) * G.apart), G.base, mix(90, -150, e) - Math.max(0, Math.abs(d) - 1) * 14, -s * 60 * e, e * 0.5, fade(Math.abs(d), 6, 8));
     },
     drift(it, d) {
       const side = it.i % 2 ? 1 : -1;
@@ -323,15 +335,14 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     const dir = Math.sign(wrap(next - focus));
     focus = next;
     items.forEach((it) => { it.node.tabIndex = it.art.tabIndex = it.i === focus ? 0 : -1; it.node.classList.toggle('is-focus', it.i === focus); });
-    const w = works[focus];
-    sign.children[0].textContent = titleOf(w);
     loadNear();
     onFocus(focus, dir, quiet);
   }
-  function tick() {
-    const d = target - pos;
-    if (still || Math.abs(d) < 0.0008) { pos = target; frame = 0; if (loops()) { pos = target = index(target); } render(); return; }
-    pos += d * 0.12;
+  function tick(now) {
+    const d = target - pos, dt = last && now ? Math.min((now - last) / 1000, 0.2) : 1 / 60;
+    last = now || 0;
+    if (still || Math.abs(d) < 0.0008) { pos = target; frame = 0; last = 0; if (loops()) { pos = target = index(target); } render(); return; }
+    pos += d * (1 - Math.exp(-7.6 * dt)); // by the clock, so every screen moves at the same pace
     render();
     frame = requestAnimationFrame(tick);
   }
@@ -351,7 +362,7 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     cards.classList.toggle('has-floor', !!VIEWS[m].floor); cards.classList.toggle('has-mirror', !!VIEWS[m].mirror);
     shell.hidden = lamp.hidden = m !== 'corridor'; if (m !== 'corridor') sign.hidden = true;
     shell.style.transform = '';
-    cancelAnimationFrame(frame); frame = 0; pos = target = focus;
+    cancelAnimationFrame(frame); frame = last = 0; pos = target = focus;
     layout(); loadNear();
   }
 
@@ -401,7 +412,7 @@ export function createScene(stage, works, { onFocus, onOpen, onMove }) {
     setMode, go, step, first: () => go(0), last: () => go(N - 1),
     get focus() { return focus; },
     set still(v) { still = v; },
-    sign: (lines) => lines.forEach((t, n) => { sign.children[n].textContent = t; }),
+    sign: (lines) => { lines.forEach((t, n) => { sign.children[n].textContent = t; }); fitSign(); },
     // the picture as it is on screen now, so that opening it can start from there
     rect: () => (mode === 'wall' ? items[focus].wFront : items[focus].front).getBoundingClientRect(),
     refocus: () => (mode === 'wall' ? items[focus].art : items[focus].node).focus({ preventScroll: true }),

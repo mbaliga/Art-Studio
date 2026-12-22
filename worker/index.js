@@ -44,6 +44,7 @@ async function studio(request, env, url) {
     const asset = await env.ASSETS.fetch(request);
     const file = new Response(asset.body, asset);
     file.headers.set('cache-control', 'private, no-cache');
+    file.headers.set('content-security-policy', STUDIO_CSP); // in place of the gallery's, which public/_headers puts on every file
     return file;
   }
   if (request.method !== 'GET') {

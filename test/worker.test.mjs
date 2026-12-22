@@ -129,7 +129,7 @@ describe('sign-in', () => {
     const res = await call('/studio/', { headers: { 'cf-access-jwt-assertion': await main.token(people.owner) } });
     assert.equal(res.status, 200);
     const csp = res.headers.get('content-security-policy');
-    assert.match(csp, /default-src 'none'/); assert.match(csp, /frame-ancestors 'none'/); assert.doesNotMatch(csp, /unsafe/);
+    assert.match(csp, /default-src 'none'/); assert.match(csp, /frame-ancestors 'none'/); assert.match(csp, /require-trusted-types-for 'script'/); assert.doesNotMatch(csp, /unsafe|_headers/);
     assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
   });
 });

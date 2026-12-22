@@ -121,8 +121,9 @@ function start(settings, works, connected) {
   // ---- one piece alone ----
   const img = $('soloImg');
   function place() {
-    const w = works[scene.focus], small = innerWidth < 760;
-    const top = small ? 74 : 92, bottom = ($('caption').offsetHeight || 90) + (small ? 46 : 56), side = innerWidth * 0.06;
+    const w = works[scene.focus], small = innerWidth < 760, short = innerHeight < 520;
+    // on a phone held sideways there is room beside the words, not above them
+    const top = short ? 50 : small ? 74 : 92, bottom = short ? 18 : ($('caption').offsetHeight || 90) + (small ? 46 : 56), side = innerWidth * (short ? 0.3 : 0.06);
     const k = Math.min((innerWidth - side * 2) / w.px, Math.max(innerHeight - top - bottom, 160) / w.py);
     const width = w.px * k, height = w.py * k;
     Object.assign(img.style, { width: `${width}px`, height: `${height}px`, left: `${(innerWidth - width) / 2}px`, top: `${top + (innerHeight - top - bottom - height) / 2}px` });
