@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,      // only your own domain, where Access stands in front of /studio
   "preview_urls": false,
-  "observability": { "enabled": true },
+  "observability": { "enabled": false }, // its request logs would keep visitors’ network addresses
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
