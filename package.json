@@ -1,0 +1,13 @@
+{
+  "name": "art-studio",
+  "private": true,
+  "type": "module",
+  "description": "A gallery for one artist, and the studio that runs it",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs --demo",
+    "test": "node --test",
+    "seed": "node scripts/build-seed.mjs",
+    "preview": "node scripts/build-preview.mjs"
+  }
+}

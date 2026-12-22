@@ -19,7 +19,7 @@ const button = (text, onclick, cls = 'plain') => el('button', { type: 'button', 
 // ---- talking to the server ----
 class Refused extends Error { constructor(status, data) { super(data.message || 'Something went wrong. Please try again.'); this.status = status; this.field = data.field; } }
 async function api(method, path, body) {
-  if (globalThis.PREVIEW_API) return globalThis.PREVIEW_API(method, path, body);
+  if (globalThis.PREVIEW_API) return globalThis.PREVIEW_API(method, path, body).catch((e) => { throw new Refused(0, { message: e.message }); });
   const headers = method === 'GET' ? {} : { 'x-studio': '1' };
   if (body && !(body instanceof FormData)) { headers['content-type'] = 'application/json'; body = JSON.stringify(body); }
   let res;

@@ -1,0 +1,9 @@
+{
+  // Local only, used by test/smoke.mjs. Never deploy this one.
+  "name": "art-studio-smoke",
+  "main": "smoke-worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/img/*", "/studio", "/studio/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "smoke", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../migrations" }],
+  "r2_buckets": [{ "binding": "PICTURES", "bucket_name": "smoke" }]
+}

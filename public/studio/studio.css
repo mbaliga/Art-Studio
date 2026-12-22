@@ -64,7 +64,7 @@ h2 { font: 400 25px/1.2 var(--display); margin: 58px 0 14px; }
 .mark-sold::before { content: "■"; margin-right: 6px; font-size: 10px; vertical-align: 1px; }
 
 /* one piece */
-.shown { display: block; max-width: 100%; max-height: 52dvh; margin: 10px 0 8px; background: var(--wash); }
+.shown { display: block; width: auto; height: auto; max-width: 100%; max-height: 52dvh; margin: 10px 0 8px; background: var(--wash); }
 .f { display: block; margin-top: 26px; }
 .f > span:first-child, legend { display: block; padding: 0; color: var(--soft); font-size: 14px; }
 .f input, .f textarea, .f select, .line input, .line select { width: 100%; padding: 6px 0 8px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 18px; }
