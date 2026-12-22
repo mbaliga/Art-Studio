@@ -1,77 +1,76 @@
-# Previewing and publishing
+# Put it online
 
-Both pages are static HTML — there's no build step, no server-side code, and nothing to
-install. "Deploying" this project just means putting the two files somewhere that can
-serve them over the web. (Both pages do load their fonts from Google Fonts over the
-network; with no internet connection they'll just fall back to a plain system font,
-nothing will break.)
+## Just the gallery
 
-## Previewing on your own computer
+Upload what is in `public/` to any web host. It works in a subfolder too. The forms will say that they aren't connected, and the studio will not open: it needs the server below. Leave out `public/studio/` if you like.
 
-You can simply double-click `index.html` or `studio.html` to open them in a browser.
-That's enough to check your text and artwork edits.
+## The gallery and the studio, on Cloudflare
 
-One feature needs more than that: the Gallery's **"see it on your wall"** camera
-preview. Browsers only allow camera access on a "secure context" — a page served over
-`https://`, or over `http://localhost` — never on a file opened directly
-(`file:///...`). To test that feature locally, serve the folder instead of opening the
-file:
+You need a Cloudflare account with your domain on it, and [Node](https://nodejs.org) 22.13 or later. Have a look at Cloudflare's current prices and free limits for Workers, D1, R2 and Access first. R2 may ask for a payment card even within its free limits.
+
+Run these inside the project folder. The first one opens a browser to sign in.
 
 ```
-# from inside the project folder
-python3 -m http.server 8000
+npx wrangler login
+npx wrangler d1 create art-studio
+npx wrangler r2 bucket create art-studio-pictures
 ```
 
-...then visit `http://localhost:8000/index.html`. (On Windows, this is usually just
-`python` instead of `python3`.) Any other local server works too — e.g. the VS Code
-"Live Server" extension, or `npx serve`.
+**1. Connect the storage.** `d1 create` prints a `database_id`. Put it in `wrangler.jsonc` in place of the zeros.
 
-## Publishing for free
+**2. Add your address** to `wrangler.jsonc`:
 
-Any of these work well for a two-page static site. Pick whichever you're already
-comfortable with — there's no functional difference between them for this project.
+```
+"routes": [{ "pattern": "gallery.example.com", "custom_domain": true }],
+```
 
-### GitHub Pages (uses this repository directly)
+The site is only served there. The `workers.dev` address is switched off on purpose, so there is no second door that Access isn't standing at.
 
-1. Push your customized `index.html` and `studio.html` to your repository's default
-   branch (they need to stay at the root of the repo, not inside a folder).
-2. In the repository's **Settings → Pages**, set the source to that branch and the
-   root folder.
-3. GitHub will publish your Gallery at `https://<your-username>.github.io/<repo-name>/`
-   and your Studio at the same address with `/studio.html` appended (if your repository
-   is itself named `<your-username>.github.io`, it publishes at that address directly,
-   with no `<repo-name>` in the path). Both are served over HTTPS automatically, so the
-   camera preview will work.
+**3. Set up sign-in.** In the Cloudflare dashboard, open *Zero Trust*. If it is your first time, choose a team name.
 
-### Netlify or Vercel
+1. Under *Access controls*, *Applications*, add a self-hosted application.
+2. Give it two addresses: your domain with the path `studio`, and your domain with the path `api/studio`. Everything below each path is covered too.
+3. Add a policy: *Allow*, *Emails*, and list the people who may enter.
+4. Choose how they sign in. A one-time code by e-mail works for anyone.
+5. In the application's additional settings, copy the *Application Audience (AUD) Tag*.
 
-Drag the folder containing both files onto Netlify's or Vercel's dashboard (or connect
-your GitHub repository for automatic redeploys on every push). Either one serves static
-files over HTTPS with no configuration needed.
+Put both in `wrangler.jsonc`:
 
-### A custom domain
+```
+"ACCESS_TEAM": "https://your-team.cloudflareaccess.com",
+"ACCESS_AUD": "the long tag"
+```
 
-All three options above support attaching a domain you own — look for "custom domain"
-in GitHub Pages' repository settings, or in your Netlify/Vercel site settings, and
-follow the DNS instructions they give you.
+Neither is a secret. While either is empty the studio stays closed.
 
-## Keeping the Studio page private
+**4. Say who the owner is.** Use the address you will sign in with:
 
-`studio.html` carries a `<meta name="robots" content="noindex, nofollow">` tag, so
-search engines won't list it — but that's the only protection it has. Its sign-in
-screen is a simulation (see `guides/CUSTOMIZING.md`), not real access control, so anyone
-who has or guesses the URL can open it.
+```
+npx wrangler secret put OWNER_EMAIL
+```
 
-If you want it genuinely private before adding real authentication, keep it out of
-reach at the hosting level instead:
+**5. Fill the database and publish.**
 
-- **Netlify**: enable password protection on the deploy (available on paid plans), or
-  put `studio.html` on a separate, unlisted subdomain you don't link to publicly.
-- **Vercel**: use "Password Protection" in the project's settings (also a paid feature),
-  or similarly keep it on an unlisted URL.
-- **GitHub Pages**: has no built-in password option — if you need real privacy here,
-  host the Studio page separately on a provider that offers one, rather than publishing
-  it alongside the public Gallery.
+```
+npx wrangler d1 migrations apply art-studio --remote
+npx wrangler d1 execute art-studio --remote --file seed/seed.sql   # the 17 paintings; skip it for an empty site
+npx wrangler deploy
+```
 
-None of these are a substitute for real sign-in if you're handling sensitive buyer
-information — they just keep casual visitors from stumbling onto the page.
+## Check it
+
+1. Open the gallery on a phone. Walk through each view, open a piece, and come back.
+2. Open `/studio` in a private window. You should be asked to sign in.
+3. Sign in with an address that is on the policy but not on the studio's list. You should see “The studio is closed”.
+4. Sign in as the owner. Change a title and see it on the gallery after a reload.
+5. Add a painting from the phone's camera, put it on the site, then delete it.
+6. Send yourself an enquiry with a picture. It should be under *Enquiries*, picture included.
+7. Under *Site*, open some times for calls. Book one from the gallery and check that the same time is no longer offered.
+8. Delete the test messages.
+
+## Later
+
+- **Someone new** needs two things: a place on the Access policy, and a place under *Site*, *People* in the studio.
+- **After changing the code**, run `npx wrangler deploy` again. When there is a new file in `migrations/`, run the `migrations apply` line first.
+- **If something went wrong in the database**, D1 can go back to an earlier moment: `npx wrangler d1 time-travel --help`.
+- **To stop taking messages**, untick *Taking commissions* in the studio. Questions about a piece can still be sent.

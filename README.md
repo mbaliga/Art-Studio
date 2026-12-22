@@ -1,50 +1,46 @@
 # Art Studio
 
-An open source system for art studios: presentation and management. It ships as two
-self-contained web pages that any artist can copy, personalize, and put online — no
-build tools, no server, no database.
+A gallery for one artist, and the private studio that runs it. Any artist can copy it: there is no build step, no framework and nothing to subscribe to besides a Cloudflare account for the part that stores things.
 
-## What's included
+It is set up here as **Sadhna's art**, with 17 of Sadhna's paintings and drawings.
 
-| Part | File | Who it's for | What it does |
-|---|---|---|---|
-| **The Gallery** | [`index.html`](./index.html) | Visitors & buyers | An immersive, walk-through gallery of the artist's work — with a viewing wall, a scrollable corridor, a "keep an eye on this piece" wishlist, a commission request form, and a camera-based "see it on your wall" size preview. |
-| **The Studio** | [`studio.html`](./studio.html) | The artist & their team | A backoffice mockup for managing the collection: pricing and discounts, offer codes, buyer enquiries, and staff access levels (owner / manager / assistant). |
+**The gallery** is a room you walk through. There are seven ways to walk it, and the artist offers up to three: a storage rack, an arc around you, a ring to spin, a row to flip through, pieces drifting past, a corridor that curves out of sight, and a dim wall where only the piece in front of you is lit. Open a piece to see it alone, save it, see it to scale on your own wall, or ask about it.
 
-Both pages are a single HTML file each — CSS, JavaScript, and every artwork image are
-embedded inline. There is nothing to install and nothing to build: open the file, or
-host it anywhere that serves static files.
+**The studio** is where the artist adds paintings, sets prices, answers enquiries, makes offer codes, opens times for calls and decides who else may help. It works on a phone.
 
-**Important:** the Studio page is a *prototype of the experience*, not a working backend.
-Sign-in is simulated (clicking either sign-in button just "signs you in," with nothing
-real to check), and all of its data — team members, prices, coupons, enquiries — resets
-to sample data on every page reload. Likewise, the
-Gallery's commission and wishlist forms validate input and show a confirmation, but they
-don't actually send anything anywhere yet. See [`guides/CUSTOMIZING.md`](./guides/CUSTOMIZING.md)
-for what to wire up before you rely on either page for real business.
+## Try it
 
-## Quick start — set up your own gallery
+You need [Node](https://nodejs.org) 22.13 or later. Nothing gets installed.
 
-1. **Get a copy.** Use this repository as a template (or just download `index.html` and
-   `studio.html`) into your own project.
-2. **Make it yours.** Follow [`guides/CUSTOMIZING.md`](./guides/CUSTOMIZING.md) to swap in
-   your name, your artworks, your prices, and your team — every place that currently
-   says "Sadhna" is listed there with the exact text to search for.
-3. **Preview it.** Open `index.html` in a browser to see the gallery. For the full
-   experience (including the camera preview feature), serve the folder locally instead
-   of double-clicking the file — see [`guides/DEPLOYMENT.md`](./guides/DEPLOYMENT.md).
-4. **Go live.** [`guides/DEPLOYMENT.md`](./guides/DEPLOYMENT.md) walks through free hosting
-   options (GitHub Pages, Netlify, Vercel) and how to keep the Studio page from being
-   publicly discoverable.
+```
+node scripts/dev.mjs --demo                 # gallery and studio, with made-up buyers
+node scripts/dev.mjs --demo --as assistant  # the studio as a helper sees it
+node scripts/build-preview.mjs              # single-file pages to send to someone, in dist-preview/
+node --test "test/*.test.mjs"               # the tests
+```
 
-Each artist's copy of this repo is independent — there's no shared account, license
-server, or central service to sign up for. Once it's customized and deployed, it's
-entirely theirs to run.
+`public/` also works on any plain web host. The gallery then shows the pictures that ship with it, and its forms say that they aren't connected.
 
-## Documentation
+## What is where
 
-- [`guides/CUSTOMIZING.md`](./guides/CUSTOMIZING.md) — every place to put your own name,
-  bio, artworks, prices, offers, team, and studio details.
-- [`guides/DEPLOYMENT.md`](./guides/DEPLOYMENT.md) — previewing locally and publishing for
-  free, plus notes on the camera feature's HTTPS requirement and keeping the Studio
-  page private.
+| | |
+|---|---|
+| `public/` | The gallery: `index.html`, `gallery.css`, `app/`. The paintings are in `works/`, each in two sizes |
+| `public/studio/` | The studio's page. It holds no data, and is only served after sign-in |
+| `worker/` | The server: one Cloudflare Worker in plain JavaScript |
+| `migrations/` | The database |
+| `seed/` | What the site starts with. Guesses about the paintings are marked as such and shown only in the studio |
+| `scripts/`, `test/`, `smoke/` | Running it locally, the tests, and a check in Cloudflare's own runtime |
+
+## Guides
+
+- [Put it online](guides/DEPLOYMENT.md)
+- [Make it yours](guides/CUSTOMIZING.md)
+- [How the studio is kept safe](docs/SECURITY.md)
+- [What Sadhna needs to fill in](docs/FOR_SADHNA.md)
+
+## Not here yet
+
+Each of these needs an account with someone else, so nothing in the site pretends to do it: sending e-mail, SMS or WhatsApp by itself, Instagram, taking payments, and true augmented reality. “See it on your wall” is a scale check over the camera picture.
+
+The fonts are Bodoni Moda and Archivo, both under the SIL Open Font License; the licences are next to them in `public/fonts/`.
