@@ -1,7 +1,7 @@
 // Walks the gallery and the studio in Chrome and Firefox, on a wide and a narrow window.
 //   node smoke/browsers.mjs [chrome] [firefox]
 // Needs the browser and its driver (chromedriver, geckodriver); GitHub's machines have both.
-// It talks to the drivers directly, so nothing is installed. The data is made up and lives in memory.
+// It talks to the drivers directly, so nothing is installed. The storage lives in memory.
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const drivers = {
     want: { browserName: 'firefox', 'moz:firefoxOptions': { args: ['-headless'] } } },
 };
 
-const dev = spawn(process.execPath, [join(root, 'scripts/dev.mjs'), '--demo', '--port', '8791'], { stdio: ['ignore', 'ignore', 'inherit'] });
+const dev = spawn(process.execPath, [join(root, 'scripts/dev.mjs'), '--port', '8791'], { stdio: ['ignore', 'ignore', 'inherit'] });
 try {
   await until('the site', async () => (await fetch(`${site}/api/gallery`)).ok);
   for (const name of wanted) await walk(name, drivers[name]);
