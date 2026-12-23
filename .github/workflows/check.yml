@@ -28,3 +28,13 @@ jobs:
         run: $WRANGLER deploy --dry-run
       - name: Smoke test in workerd with D1 and R2
         run: node smoke/run.mjs "$WRANGLER"
+  browsers:
+    # Chrome and Firefox as they come on the runner, driven directly; nothing is installed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The gallery and the studio in Chrome and Firefox
+        run: node smoke/browsers.mjs
