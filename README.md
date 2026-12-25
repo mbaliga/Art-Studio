@@ -47,4 +47,6 @@ The fonts are Bodoni Moda and Archivo, both under the SIL Open Font License; the
 
 ## Licence
 
-Licensed under the [Apache License 2.0](LICENSE) (SPDX: `Apache-2.0`). Copyright 2026 Madhav Baliga.
+The code is licensed under the [Apache License 2.0](LICENSE) (SPDX: `Apache-2.0`). Copyright 2026 Madhav Baliga.
+
+**The paintings are not part of that licence.** Sadhna's paintings and drawings, and every picture of them here (`public/works/`, `seed/photos/`, `docs/thumbs/`), belong to Sadhna, all rights reserved. They may not be reused without Sadhna's permission. If you copy this project, put your own pictures in their place.

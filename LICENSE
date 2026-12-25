@@ -215,6 +215,10 @@
      THIRD_PARTY_NOTICES.md;
    - the bundled typefaces (Hind, Rozha One, IBM Plex Mono and the Noto Sans families),
      each under the SIL Open Font License 1.1 — see THIRD_PARTY_NOTICES.md;
-   - `reference-prototype/vendor-g6.min.js` (AntV G6, MIT).
+   - `reference-prototype/vendor-g6.min.js` (AntV G6, MIT);
+   - Sadhna's paintings and drawings, and every picture of them in this repository
+     and its history, among them `public/works/`, `seed/photos/` and `docs/thumbs/`.
+     They belong to Sadhna, all rights reserved, and may not be reused without
+     Sadhna's permission.
 
    See NOTICE for the notice text that accompanies binary distributions.
