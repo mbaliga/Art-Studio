@@ -1,0 +1,25 @@
+{
+  // The gallery, the studio and their one Worker. See guides/DEPLOYMENT.md.
+  "name": "art-studio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,      // only your own domain, where Access stands in front of /studio
+  "preview_urls": false,
+  "observability": { "enabled": false }, // its request logs would keep visitors’ network addresses
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // the studio's own files also go through the Worker, so sign-in is checked first
+    "run_worker_first": ["/api/*", "/img/*", "/studio", "/studio/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "art-studio", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "PICTURES", "bucket_name": "art-studio-pictures" }],
+  "vars": {
+    "ACCESS_TEAM": "",       // https://your-team.cloudflareaccess.com  (empty keeps the studio closed)
+    "ACCESS_AUD": ""         // the Application Audience tag of your Access application
+  }
+  // OWNER_EMAIL is a secret: npx wrangler secret put OWNER_EMAIL
+}

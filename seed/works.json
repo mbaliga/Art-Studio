@@ -1,0 +1,23 @@
+{
+  "about": "The pictures the site starts with. `alt` says only what can be seen. `suggested` holds guesses that nobody has confirmed: they are shown in the studio as suggestions and never on the site.",
+  "settings": { "title": "Sadhna's art", "artist": "Sadhna", "views": ["rack", "corridor", "wall"], "theme": "visitor", "open": true, "note": "" },
+  "works": [
+    { "n": "01", "alt": "Portrait of a woman in a yellow veil, with long earrings and a jewel on her forehead", "suggested": { "title": "Banno", "medium": "Acrylic on canvas", "w_cm": 47, "h_cm": 61, "year": 2024 } },
+    { "n": "02", "alt": "A seated golden Buddha beside a hanging branch of leaves", "suggested": { "title": "Bodhi", "medium": "Oil on canvas", "w_cm": 63, "h_cm": 91, "year": 2022 } },
+    { "n": "03", "alt": "A tall panel of three patterned fish motifs divided by leaves", "suggested": { "title": "Machhli", "medium": "Acrylic and ink on handmade paper", "w_cm": 24, "h_cm": 74, "year": 2023 } },
+    { "n": "04", "alt": "Portrait of a blue-skinned figure with a golden headdress and a yellow shawl", "suggested": { "title": "Krishna", "medium": "Acrylic on canvas", "w_cm": 49, "h_cm": 61, "year": 2024 } },
+    { "n": "05", "alt": "Five red tomatoes on the vine against a streaked dark ground", "suggested": { "title": "Tomatoes on the Vine", "medium": "Colour pencil on paper", "w_cm": 29, "h_cm": 42, "year": 2023 } },
+    { "n": "06", "alt": "A tiger resting its paws over a brick wall, under a flowering branch", "suggested": { "title": "Keeper of the Wall", "medium": "Acrylic on canvas", "w_cm": 60, "h_cm": 91, "year": 2024 } },
+    { "n": "07", "alt": "A woman in profile holding a white dove, inside a patterned border", "suggested": { "title": "Lady with a Dove", "medium": "Acrylic on canvas", "w_cm": 46, "h_cm": 61, "year": 2022 } },
+    { "n": "08", "alt": "A peacock's head and neck against its open feathers", "suggested": { "title": "Mayur", "medium": "Acrylic on canvas", "w_cm": 45, "h_cm": 56, "year": 2023 } },
+    { "n": "09", "alt": "A blue standing figure in garlands with one arm raised, on a yellow patterned ground", "suggested": { "title": "Shrinathji", "medium": "Acrylic on canvas, pichwai style", "w_cm": 66, "h_cm": 76, "year": 2024 } },
+    { "n": "10", "alt": "Two red tomatoes and a green one, with leaves, on white", "suggested": { "title": "Three Tomatoes", "medium": "Colour pencil on paper", "w_cm": 25, "h_cm": 35, "year": 2022 } },
+    { "n": "11", "alt": "A woman in a white and gold sari under a wide palm-leaf umbrella", "suggested": { "title": "Girl with an Olakkuda", "medium": "Acrylic on canvas", "w_cm": 45, "h_cm": 61, "year": 2024 } },
+    { "n": "12", "alt": "A blue-skinned flute player with a peacock feather, amid swirls of orange cloth", "suggested": { "title": "Muralidhar", "medium": "Acrylic on canvas", "w_cm": 56, "h_cm": 84, "year": 2023 } },
+    { "n": "13", "alt": "Three small boats moored in a harbour below old houses", "suggested": { "title": "Harbour Steps", "medium": "Acrylic on canvas", "w_cm": 30, "h_cm": 41, "year": 2021 } },
+    { "n": "14", "alt": "Portrait of a woman with a golden crown, flower ornaments and round earrings", "suggested": { "title": "Radha", "medium": "Acrylic on canvas", "w_cm": 61, "h_cm": 76, "year": 2024 } },
+    { "n": "15", "alt": "A woman in a yellow sari leaning on a white balcony rail in front of a wooden door", "suggested": { "title": "Morning on the Balcony", "medium": "Acrylic on paper", "w_cm": 37, "h_cm": 56, "year": 2023 } },
+    { "n": "16", "alt": "A Buddha's head with closed eyes beside heart-shaped green leaves", "suggested": { "title": "Buddha, Amber", "medium": "Acrylic on canvas", "w_cm": 46, "h_cm": 61, "year": 2023 } },
+    { "n": "17", "alt": "Orange flowers in a round green vase, lit from above", "suggested": { "title": "Amaryllis in a Green Vase", "medium": "Colour pencil on paper", "w_cm": 22, "h_cm": 35, "year": 2021 } }
+  ]
+}

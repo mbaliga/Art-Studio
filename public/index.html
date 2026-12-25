@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sadhna's art</title>
+<meta name="description" content="Paintings and drawings by Sadhna. Walk through the collection, ask about a piece or commission one.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gallery.css">
+<link rel="modulepreload" href="app/scene.js">
+<script type="module" src="app/main.js"></script>
+</head>
+<body class="loading">
+
+<header class="chrome">
+  <a class="mark" id="mark" href="./">Sadhna<em>'s</em> art</a>
+  <nav class="views" id="views" aria-label="Ways to walk the collection"></nav>
+  <div class="right">
+    <button class="quiet" id="savedOpen" hidden></button>
+    <button class="ask" id="ask">Commission a piece</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="The collection. Use the left and right arrow keys to move and Enter to open a piece."></main>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="solo" id="solo" aria-hidden="true" inert>
+  <img id="soloImg" alt="">
+  <button class="solo-close" id="soloClose">Back to the collection</button>
+</div>
+
+<section class="caption" id="caption" aria-live="polite">
+  <h1 id="capTitle"></h1>
+  <p id="capMeta"></p>
+  <p id="capPrice"></p>
+  <p class="cap-note" id="capNote"></p>
+  <div class="cap-acts">
+    <button class="quiet" id="saveBtn" aria-pressed="false"></button>
+    <button class="quiet" id="tellBtn">Hear if it changes</button>
+    <button class="quiet" id="wallBtn">See it on your wall</button>
+  </div>
+</section>
+
+<p class="hint" id="hint"></p>
+
+<div class="controls">
+  <button class="round theme" id="theme" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/><path class="sun" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+  </button>
+  <button class="round sound" id="sound" aria-pressed="false" aria-label="Gallery sound">
+    <span class="disc" aria-hidden="true"></span><span class="arm" aria-hidden="true"></span>
+  </button>
+</div>
+
+<div class="boot" id="boot" role="status"><span id="bootText">Hanging the pictures</span><button class="quiet" id="bootRetry" hidden>Try again</button></div>
+
+<dialog class="sheet" id="askSheet" aria-labelledby="askTitle">
+  <form id="askForm" novalidate autocomplete="on">
+    <header>
+      <img id="askThumb" alt="" hidden>
+      <div><h2 id="askTitle"></h2><p class="lede" id="askLede"></p></div>
+      <button type="button" class="x" data-close aria-label="Close"></button>
+    </header>
+    <p class="notice" id="askOff" hidden></p>
+    <label class="f" id="f-message"><span id="askQuestion"></span><textarea name="message" rows="4" maxlength="3000"></textarea><i></i></label>
+    <div class="pics">
+      <button type="button" class="add" id="picsAdd">Add reference pictures</button>
+      <span class="count" id="picsCount">up to 6</span>
+      <input type="file" id="picsInput" accept="image/*" multiple hidden>
+      <div class="thumbs" id="picsList"></div>
+      <p class="err" id="picsErr" role="alert"></p>
+    </div>
+    <label class="f" id="f-name"><span>Name</span><input name="name" autocomplete="name" maxlength="80"><i></i></label>
+    <div class="two">
+      <label class="f" id="f-phone"><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32"><i></i></label>
+      <label class="f" id="f-email"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"><i></i></label>
+    </div>
+    <fieldset class="how" id="how" hidden>
+      <legend>How should the studio get back to you?</legend>
+      <label><input type="radio" name="reply" value="call" checked><span>Call me back</span></label>
+      <label><input type="radio" name="reply" value="slot"><span>Pick a time</span></label>
+      <div class="slots" id="slots" hidden>
+        <div class="days" id="days" role="group" aria-label="Day"></div>
+        <div class="times" id="times" role="group" aria-label="Time"></div>
+        <p class="zone" id="zone"></p>
+      </div>
+      <p class="err" id="slotErr" role="alert"></p>
+    </fieldset>
+    <details class="offer" id="offer" hidden><summary>I have an offer code</summary>
+      <div class="f inline"><input name="code" aria-label="Offer code" maxlength="24" autocapitalize="characters" spellcheck="false"><button type="button" class="quiet" id="codeTry">Check</button></div>
+      <p id="codeSays" role="status"></p>
+    </details>
+    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="consent" id="f-consent"><input type="checkbox" name="consent" value="yes"><span>The studio may keep these details to answer me. <a href="privacy.html" target="_blank" rel="noopener">What is kept</a></span><i></i></label>
+    <footer><button class="send" id="askSend">Send</button><p class="err" id="askErr" role="alert"></p></footer>
+  </form>
+  <div class="done" id="askDone" hidden>
+    <h2>Sent</h2><p id="askDoneLine"></p><button type="button" class="send" data-close>Back to the gallery</button>
+  </div>
+</dialog>
+
+<dialog class="sheet small" id="tellSheet" aria-labelledby="tellTitle">
+  <form id="tellForm" novalidate>
+    <header><img id="tellThumb" alt=""><div><h2 id="tellTitle">Hear if it changes</h2><p class="lede" id="tellLede"></p></div>
+      <button type="button" class="x" data-close aria-label="Close"></button></header>
+    <p class="notice" id="tellOff" hidden></p>
+    <label class="f" id="t-email"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"><i></i></label>
+    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="consent" id="t-consent"><input type="checkbox" name="consent"><span>The studio may keep this address for that. <a href="privacy.html" target="_blank" rel="noopener">What is kept</a></span><i></i></label>
+    <footer><button class="send" id="tellSend">Leave my address</button><p class="err" id="tellErr" role="alert"></p></footer>
+  </form>
+  <div class="done" id="tellDone" hidden><h2>Noted</h2><p>The studio has your address for this piece.</p><button type="button" class="send" data-close>Back to the gallery</button></div>
+</dialog>
+
+<dialog class="sheet small" id="savedSheet" aria-labelledby="savedTitle">
+  <header><div><h2 id="savedTitle">Saved</h2><p class="lede">Kept in this browser only.</p></div><button type="button" class="x" data-close aria-label="Close"></button></header>
+  <div class="saved" id="savedList"></div>
+</dialog>
+
+<dialog class="tryon" id="tryon" aria-label="See it on your wall">
+  <video id="tvid" playsinline muted></video>
+  <img class="plate" id="tbg" alt="">
+  <div class="askphoto"><p id="taskText"></p><button class="quiet" data-pick>Choose a photo of the wall</button></div>
+  <div class="tframe" id="tframe"><img id="tart" alt=""><span class="trule"><span id="trule"></span></span></div>
+  <div class="tbar">
+    <p class="thint">Drag to place. Slide until the ruler looks right for your wall.</p>
+    <input type="range" id="tscale" min="8" max="96" value="38" aria-label="Size on the wall">
+    <div class="tbtns"><button class="quiet" data-pick>Use a photo</button><button class="send" data-close>Done</button></div>
+  </div>
+  <input type="file" id="tfile" accept="image/*" hidden>
+</dialog>
+
+<noscript><p class="noscript">This gallery is a room you walk through, and needs JavaScript to open.</p></noscript>
+</body>
+</html>
